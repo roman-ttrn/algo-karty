@@ -1,0 +1,324 @@
+:root{
+  --bg:#0a0d16; --surface:#111624; --surface2:#161c2c; --line:#232b3d; --line2:#2f3950;
+  --ink:#e7ebf2; --ink2:#aeb8c8; --muted:#6b7688;
+  --good:#3fbf7f; --bad:#e07a5f; --accent:#2fb4af; --warn:#e6b34d;
+  --mono:ui-monospace,Menlo,monospace;
+  --sans:"Inter",system-ui,-apple-system,sans-serif;
+  --disp:"Space Grotesk",var(--sans);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{background:var(--bg)}
+body{
+  font-family:var(--sans);background:var(--bg);color:var(--ink);
+  font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  min-height:100vh;display:flex;flex-direction:column;
+}
+kbd{
+  font-family:var(--mono);font-size:11px;background:#0d1220;border:1px solid var(--line2);
+  border-radius:4px;padding:1px 5px;color:var(--ink2);margin-left:4px;
+}
+
+/* ---------- шапка ---------- */
+.top{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:16px 24px;border-bottom:1px solid var(--line);
+  position:sticky;top:0;background:rgba(10,13,22,.92);backdrop-filter:blur(8px);z-index:20;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:40px;height:40px;border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#7b6cf6,#3fbf7f);color:#08101f;font-weight:700;
+  font-family:var(--disp);font-size:20px;letter-spacing:.5px;
+}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15}
+.brand-txt b{font-family:var(--disp);letter-spacing:2px;font-size:15px}
+.brand-txt i{font-style:normal;color:var(--muted);font-size:11px;letter-spacing:.4px}
+.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:4px}
+.tab{
+  font:inherit;font-weight:600;font-size:13px;color:var(--ink2);background:transparent;border:0;
+  padding:7px 16px;border-radius:6px;cursor:pointer;transition:.15s;
+}
+.tab:hover{color:var(--ink)}
+.tab.is-on{background:var(--accent);color:#08101f}
+
+main{width:100%;max-width:1120px;margin:0 auto;padding:22px 24px 64px;flex:1}
+
+/* ---------- разделы (блоки вопросов) ---------- */
+.blocks-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.blocks-label{font-size:12px;color:var(--muted);font-family:var(--mono);letter-spacing:.5px}
+.blocks{display:flex;flex-wrap:wrap;gap:6px}
+.block-chip{background:var(--surface2)}
+.block-chip.is-on{background:linear-gradient(135deg,rgba(47,180,175,.24),rgba(63,191,127,.18));border-color:var(--accent);color:#cbf3f0}
+
+/* ---------- панель управления ---------- */
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.bar-left{display:flex;flex-wrap:wrap;gap:6px}
+.topics{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  font:inherit;font-size:12px;font-weight:600;color:var(--ink2);background:var(--surface);
+  border:1px solid var(--line);border-radius:20px;padding:5px 12px;cursor:pointer;transition:.15s;
+}
+.chip:hover{border-color:var(--line2);color:var(--ink)}
+.chip.is-on{background:rgba(47,180,175,.18);border-color:var(--accent);color:#c9f2ef}
+.bar-right{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.chk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2);cursor:pointer;user-select:none}
+.chk input{accent-color:var(--accent);width:15px;height:15px}
+
+/* ---------- прогресс ---------- */
+.progress-wrap{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.progress{flex:1;height:7px;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#7b6cf6,#3fbf7f);transition:width .3s}
+.progress-txt{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+
+/* ---------- карточки ---------- */
+.card-stage{display:flex;flex-direction:column;align-items:center;gap:18px}
+.flash{
+  width:100%;max-width:860px;min-height:420px;position:relative;
+  perspective:1600px;cursor:pointer;
+}
+.flash-side{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:28px 32px;backface-visibility:hidden;transition:transform .5s cubic-bezier(.4,.2,.2,1);
+  box-shadow:0 18px 50px -30px rgba(0,0,0,.9);
+}
+.flash-q{transform:rotateY(0deg)}
+.flash-a{transform:rotateY(180deg);overflow:auto}
+.flash.is-flipped .flash-q{transform:rotateY(-180deg)}
+.flash.is-flipped .flash-a{transform:rotateY(0deg)}
+.flash-meta{font-family:var(--mono);font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.flash-body{flex:1;font-size:21px;font-weight:600;line-height:1.45;display:flex;align-items:center}
+.flash-answer{font-size:15px;font-weight:400;line-height:1.65;white-space:pre-wrap;align-items:flex-start;color:#dbe2ee;display:block}
+.flash-hint{margin-top:16px;font-size:12px;color:var(--muted);text-align:center}
+.flash-q .flash-body{font-family:var(--disp)}
+/* формулы в ответе — с отступами и прокруткой */
+.flash-answer .katex-display{margin:10px 0;overflow-x:auto;overflow-y:hidden}
+
+.flash-actions{display:flex;gap:12px}
+.btn{
+  font:inherit;font-weight:600;font-size:14px;color:#08101f;background:var(--accent);
+  border:0;border-radius:9px;padding:11px 22px;cursor:pointer;transition:.15s;
+}
+.btn:hover{filter:brightness(1.1)}
+.btn.good{background:var(--good)}
+.btn.bad{background:var(--bad)}
+.btn.ghost{background:transparent;border:1px solid var(--line2);color:var(--ink2)}
+.btn.ghost:hover{color:var(--ink);border-color:var(--accent)}
+
+.flash-done{text-align:center;max-width:480px}
+.done-emoji{font-size:52px;margin-bottom:8px}
+.flash-done b{font-size:20px;font-family:var(--disp)}
+.flash-done p{color:var(--ink2)}
+.hidden{visibility:hidden}
+
+/* ---------- тест ---------- */
+.test-stage{max-width:860px;margin:0 auto}
+.test-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+.test-meta{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.test-note{font-family:var(--mono);font-size:12px;color:var(--muted);margin-left:auto;padding-left:14px}
+.test-score{font-family:var(--mono);font-size:13px;color:var(--good)}
+.test-q{font-family:var(--disp);font-size:20px;font-weight:600;margin-bottom:18px;line-height:1.4;white-space:pre-wrap}
+.test-q .katex-display{margin:8px 0;overflow-x:auto}
+.test-opts{display:flex;flex-direction:column;gap:10px}
+.opt{
+  text-align:left;font:inherit;font-size:14px;color:var(--ink2);background:var(--surface);
+  border:1px solid var(--line);border-radius:11px;padding:13px 16px;cursor:pointer;transition:.15s;
+  white-space:pre-wrap;
+}
+.opt:hover{border-color:var(--line2);color:var(--ink)}
+.opt.is-right{border-color:var(--good);background:rgba(63,191,127,.12);color:#d6f5e6}
+.opt.is-wrong{border-color:var(--bad);background:rgba(224,122,95,.12);color:#f7ded4}
+.opt:disabled{cursor:default}
+.opt .tag{font-family:var(--mono);font-size:11px;color:var(--muted);margin-right:8px}
+.test-feedback{margin-top:14px;font-size:13px;color:var(--ink2);min-height:20px}
+.test-feedback .katex-display{margin:8px 0;overflow-x:auto}
+.test-actions{margin-top:18px;display:flex;gap:12px}
+
+/* ---------- список ---------- */
+.list{display:grid;gap:12px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden}
+.item summary{
+  cursor:pointer;list-style:none;padding:15px 18px;font-weight:600;font-size:15px;
+  display:flex;gap:12px;align-items:flex-start;
+}
+.item summary::-webkit-details-marker{display:none}
+.item[open] summary{border-bottom:1px solid var(--line)}
+.item .num{font-family:var(--mono);font-size:12px;color:var(--accent);flex-shrink:0;padding-top:2px}
+.item .topic-tag{margin-left:auto;font-size:11px;color:var(--muted);font-family:var(--mono);white-space:nowrap}
+.item .blk-tag{font-size:11px;color:var(--muted);font-family:var(--mono);white-space:nowrap;opacity:.75}
+.item .ans{padding:15px 18px 18px 46px;color:#dbe2ee;white-space:pre-wrap;font-size:14px;line-height:1.65}
+.item .ans .katex-display{margin:10px 0;overflow-x:auto}
+.item .mark{font-size:14px;flex-shrink:0}
+.item.known .mark{color:var(--good)}
+.item.unknown .mark{color:var(--bad)}
+
+/* ---------- схемы ---------- */
+.fig{
+  margin:14px 0 4px;padding:14px;white-space:normal;
+  background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:10px;
+  display:flex;flex-direction:column;align-items:center;
+}
+.fig svg{width:100%;height:auto;max-height:280px;display:block}
+.fig figcaption{margin-top:9px;font-size:12px;color:var(--muted);text-align:center;line-height:1.45;white-space:normal}
+.fig:hover{border-color:var(--line2)}
+.flash-answer .fig{margin-top:18px}
+.item .ans .fig{margin-left:-16px}
+
+/* увеличение схемы по клику */
+.fig.is-zoom{
+  position:fixed;inset:3vh 3vw;z-index:80;margin:0;overflow:auto;
+  background:var(--surface);border:1px solid var(--line2);border-radius:14px;
+  box-shadow:0 30px 90px -30px rgba(0,0,0,.95);cursor:zoom-out;
+}
+.fig.is-zoom svg{max-height:74vh}
+.fig.is-zoom figcaption{font-size:14px;color:var(--ink2)}
+body.has-zoom::before{
+  content:"";position:fixed;inset:0;background:rgba(4,7,14,.72);z-index:70;
+}
+
+.foot{padding:18px 24px 30px;text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+
+/* ---------- каркас ответа ---------- */
+.skel-intro{margin:0 0 14px;color:var(--ink2);font-size:14px;line-height:1.6}
+.skel-intro b{color:var(--ink);font-family:var(--disp)}
+.skel-bar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:18px}
+.skel{display:grid;gap:12px}
+.skel-empty{color:var(--muted);font-size:14px}
+.skel-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.skel-item.is-done{border-color:rgba(63,191,127,.4)}
+.skel-item summary{
+  cursor:pointer;list-style:none;padding:15px 18px;font-weight:600;font-size:15px;
+  display:flex;gap:12px;align-items:flex-start;
+}
+.skel-item summary::-webkit-details-marker{display:none}
+.skel-item[open] summary{border-bottom:1px solid var(--line)}
+.skel-mark{font-size:14px;flex-shrink:0;color:var(--bad);padding-top:2px}
+.skel-item.is-done .skel-mark{color:var(--good)}
+.skel-num{font-family:var(--mono);font-size:12px;color:var(--accent);flex-shrink:0;padding-top:2px}
+.skel-title{flex:1}
+.skel-body{padding:16px 18px 20px 46px}
+.skel-goal{
+  font-size:14px;color:#cfd8e6;background:rgba(123,108,246,.10);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:10px 14px;margin-bottom:16px;
+}
+.skel-h{
+  font-family:var(--mono);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;
+  color:var(--muted);margin:18px 0 10px;
+}
+.skel-plan{margin:0;padding-left:22px;display:grid;gap:9px}
+.skel-plan li{font-size:14.5px;line-height:1.6;color:#dbe2ee;padding-left:4px}
+.skel-plan li::marker{color:var(--accent);font-weight:700}
+.skel-plan .katex-display{margin:8px 0;overflow-x:auto}
+.skel-formulas{display:grid;gap:6px}
+.skel-formula{
+  background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:9px;
+  padding:6px 14px;overflow-x:auto;
+}
+.skel-formula .katex-display{margin:6px 0}
+.skel-must{display:flex;flex-wrap:wrap;gap:7px}
+.must-chip{
+  font-size:12.5px;font-weight:600;color:#f7ded4;background:rgba(224,122,95,.13);
+  border:1px solid rgba(224,122,95,.32);border-radius:20px;padding:5px 12px;line-height:1.35;
+}
+.skel-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.skel-figs .fig{margin:0}
+.skel-actions{margin-top:18px}
+.skel-actions .btn{font-size:13px;padding:9px 18px}
+
+/* ---------- доказательства (дословно по конспекту) ---------- */
+.pf-item .skel-body{padding:16px 18px 20px 46px}
+.pf-src{
+  font-size:12px;color:var(--muted);font-style:italic;margin:0 0 14px;
+}
+.pf-h{
+  font-size:15px;font-weight:700;color:#c9d2ea;margin:16px 0 8px;
+  border-bottom:1px solid rgba(201,210,234,.22);padding-bottom:5px;
+}
+.pf-item .pf-h:first-of-type{margin-top:2px}
+.pf-sub{font-size:14px;font-weight:700;color:#a9b6dc;margin:14px 0 6px}
+.pf-text{font-size:14.5px;line-height:1.62;color:#dbe2ee;margin:0 0 8px}
+.pf-text .katex-display, .pf-steps .katex-display{overflow-x:auto;margin:8px 0}
+.pf-def{
+  font-size:14.2px;line-height:1.6;color:#d9f2e3;background:rgba(47,158,94,.12);
+  border-left:3px solid #2f9e5e;border-radius:0 8px 8px 0;padding:9px 13px;margin:8px 0;
+}
+.pf-tag{font-weight:700;color:#63d69a}
+.pf-rem{
+  font-size:13.5px;line-height:1.58;color:#c3c8d6;background:rgba(255,255,255,.035);
+  border-left:3px solid #8a92a6;border-radius:0 8px 8px 0;padding:9px 13px;margin:8px 0;font-style:italic;
+}
+.pf-rem .pf-tag{color:#aeb6c6;font-style:normal}
+.pf-th{
+  font-size:14.5px;line-height:1.6;color:#f2dcb8;background:rgba(232,145,42,.11);
+  border-left:3px solid #e8912a;border-radius:0 8px 8px 0;padding:9px 13px;margin:12px 0 4px;
+}
+.pf-nm{font-weight:700;color:#f0c98a}
+.pf-block{
+  background:rgba(255,255,255,.03);border-left:3px solid #9aa3b2;border-radius:0 8px 8px 0;
+  padding:10px 14px 12px;margin:0 0 8px;
+}
+.pf-hd{font-weight:700;color:#aeb6c6;font-size:13px}
+.pf-steps{margin:6px 0 0;display:grid;gap:8px}
+.pf-step{font-size:14px;line-height:1.6;color:#dbe2ee}
+.pf-item.is-done .pf-h{color:#8fe0b0}
+
+@media(max-width:640px){
+  .skel-body{padding:14px 14px 18px 18px}
+  .skel-figs{grid-template-columns:1fr}
+}
+
+@media(max-width:640px){
+  .top{flex-direction:column;align-items:flex-start;gap:12px}
+  .flash-body{font-size:18px}
+  .item .blk-tag{display:none}
+  main{padding:16px 14px 48px}
+}
+
+/* ================= HTML-ответы (таблицы, код, списки, схемы) ================= */
+.flash-answer, .item .ans{white-space:normal}
+.flash-answer > *:first-child, .item .ans > *:first-child{margin-top:0}
+.flash-answer p, .item .ans p{margin:0 0 12px}
+.flash-answer .ans-h, .item .ans .ans-h{
+  font-family:var(--disp);color:#cfe9ff;font-weight:700;line-height:1.35;
+  margin:20px 0 10px;padding-bottom:5px;border-bottom:1px solid rgba(47,180,175,.28);
+}
+.ans-h:first-child{margin-top:0}
+.flash-answer h2.ans-h, .item .ans h2.ans-h{font-size:20px;color:#bfe6ff}
+.flash-answer h3.ans-h, .item .ans h3.ans-h{font-size:17px}
+.flash-answer h4.ans-h, .item .ans h4.ans-h{font-size:14px;letter-spacing:.3px;text-transform:none;color:var(--accent);border-bottom:0;margin:16px 0 8px}
+.flash-answer ul, .flash-answer ol, .item .ans ul, .item .ans ol{margin:0 0 12px;padding-left:24px;display:block}
+.flash-answer li, .item .ans li{margin:0 0 7px;line-height:1.6}
+.flash-answer li::marker, .item .ans li::marker{color:var(--accent);font-weight:700}
+.flash-answer ol li::marker, .item .ans ol li::marker{color:var(--warn)}
+.flash-answer code, .item .ans code{
+  font-family:var(--mono);font-size:.88em;background:#0d1320;border:1px solid var(--line);
+  border-radius:5px;padding:1px 6px;color:#a9e6df;white-space:nowrap;
+}
+.flash-answer pre.code, .item .ans pre.code{
+  font-family:var(--mono);font-size:12.5px;line-height:1.5;color:#c9e7ff;background:#0b101b;
+  border:1px solid var(--line2);border-radius:10px;padding:14px 16px;margin:12px 0;overflow-x:auto;
+  white-space:pre;
+}
+.note{
+  font-size:13.5px;line-height:1.55;color:#f2dcb8;background:rgba(230,179,77,.12);
+  border-left:3px solid var(--warn);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;
+}
+.note .pf-tag{color:#f0c98a;font-weight:700}
+/* таблицы */
+.tbl{margin:12px 0;overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.tbl table{border-collapse:collapse;width:100%;font-size:13px}
+.tbl th, .tbl td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th{background:#0f1626;color:#cfe9ff;font-family:var(--disp);font-weight:700;position:sticky;top:0}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr:nth-child(even){background:rgba(255,255,255,.018)}
+.tbl td .katex{white-space:nowrap}
+/* схемы */
+.flash-answer .fig, .item .ans .fig{margin:16px 0 6px}
+.item .ans .fig{margin-left:0}
+.tbl, .flash-answer pre.code, .item .ans pre.code{scrollbar-width:thin}
+@media(max-width:640px){
+  .tbl table{font-size:12px}
+  .tbl th, .tbl td{padding:6px 8px}
+  .flash-answer .fig, .item .ans .fig{margin:12px 0}
+}

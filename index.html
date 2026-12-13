@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карточки · Алгоритмы</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo">O()</span>
+    <span class="brand-txt">
+      <b>КАРТОЧКИ</b>
+      <i>алгоритмы · сложность и сортировки</i>
+    </span>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button class="tab is-on" data-mode="cards">Карточки</button>
+    <button class="tab" data-mode="test">Тест</button>
+    <button class="tab" data-mode="list">Список</button>
+  </nav>
+</header>
+
+<main>
+  <!-- переключатель блоков -->
+  <section class="blocks-row">
+    <span class="blocks-label">Разделы:</span>
+    <div class="blocks" id="blocks"></div>
+  </section>
+
+  <!-- верхняя панель управления -->
+  <section class="bar">
+    <div class="bar-left">
+      <div class="topics" id="topics"></div>
+    </div>
+    <div class="bar-right">
+      <label class="chk"><input type="checkbox" id="onlyNew"> только неизученные</label>
+      <label class="chk"><input type="checkbox" id="shuffle" checked> перемешивать</label>
+      <button class="btn ghost" id="reset">сбросить прогресс</button>
+    </div>
+  </section>
+
+  <section class="progress-wrap">
+    <div class="progress"><div class="progress-fill" id="pfill"></div></div>
+    <div class="progress-txt" id="ptxt">—</div>
+  </section>
+
+  <!-- РЕЖИМ: КАРТОЧКИ -->
+  <section id="view-cards" class="view">
+    <div class="card-stage">
+      <article class="flash" id="flash">
+        <div class="flash-side flash-q">
+          <div class="flash-meta" id="f-meta"></div>
+          <div class="flash-body" id="f-q">—</div>
+          <div class="flash-hint">клик или <kbd>Space</kbd> — показать ответ</div>
+        </div>
+        <div class="flash-side flash-a">
+          <div class="flash-meta">Ответ · вопрос <span id="f-id"></span></div>
+          <div class="flash-body flash-answer" id="f-a"></div>
+          <div class="flash-hint">клик или <kbd>Space</kbd> — вернуться к вопросу</div>
+        </div>
+      </article>
+      <div class="flash-actions" id="f-actions">
+        <button class="btn bad" id="f-no">Не знаю <kbd>1</kbd></button>
+        <button class="btn good" id="f-yes">Знаю <kbd>2</kbd></button>
+      </div>
+      <div class="flash-done" id="f-done" hidden>
+        <div class="done-emoji">🎉</div>
+        <b>Всё пройдено!</b>
+        <p id="f-done-txt"></p>
+        <button class="btn" id="f-restart">Повторить</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- РЕЖИМ: ТЕСТ -->
+  <section id="view-test" class="view" hidden>
+    <div class="test-stage">
+      <div class="test-head">
+        <div class="test-meta"><span id="t-num">—</span> · вопрос <span id="t-id">—</span></div>
+        <div class="test-note">пул: <span id="t-pool">—</span></div>
+        <div class="test-score" id="t-score">0 / 0</div>
+      </div>
+      <div class="test-q" id="t-q">—</div>
+      <div class="test-opts" id="t-opts"></div>
+      <div class="test-feedback" id="t-fb"></div>
+      <div class="test-actions">
+        <button class="btn" id="t-next" hidden>Дальше →</button>
+        <button class="btn ghost" id="t-restart">Начать заново</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- РЕЖИМ: СПИСОК -->
+  <section id="view-list" class="view" hidden>
+    <div class="list" id="list"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  данные: «Вопросы и ответы по алгоритмам 01-12-2026» · прогресс хранится в браузере
+</footer>
+
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script src="cards-data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
