@@ -37,8 +37,13 @@
     }
   }
   function setText(el, text) {
-    el.textContent = text;
-    math(el);
+    // оборачиваем в один span: иначе flex-контейнер раскидывает текст
+    // и формулы KaTeX по отдельным «колонкам»
+    el.innerHTML = "";
+    const span = document.createElement("span");
+    span.textContent = text;
+    el.appendChild(span);
+    math(span);
   }
   function fillAnswer(el, card) {
     // ответ уже в виде HTML (p, ul/ol, table, pre.code, figure.fig)
